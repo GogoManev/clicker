@@ -1,0 +1,64 @@
+h1{
+    color:black;
+    text-align: left;
+    font-family: cursive;
+    margin: 2px;
+}
+
+
+button{
+    color: gold;
+    border-radius:  30px;
+    border-color: transparent;
+    background-color: black;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+}
+
+button:hover{
+    color:aqua;
+}
+
+#refreshId{
+    color: red;
+    height: 30px;
+}
+
+#refreshId:hover{
+    color:aqua;
+}
+
+hr{
+    color: transparent;
+}
+
+#kartinka1{
+    border-radius: 30px;
+    border-color:aquamarine;
+}
+
+#kartinka1:active{
+    width: 300px;
+    height:270px;
+}
+
+#shop{
+    color:green;
+    width: auto;
+}
+
+#shop:hover{
+    color: greenyellow;
+}
+
+button:active{
+    color:rgb(30, 255, 0);
+    font-style: italic
+}
+
+a:hover{
+    font-weight: bolder;
+    color:rgb(0, 119, 255);
+    
+}
+

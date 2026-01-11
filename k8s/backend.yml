@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: clicker-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: clicker-backend
+  template:
+    metadata:
+      labels:
+        app: clicker-backend
+    spec:
+      containers:
+      - name: backend
+        image: imgosho/clicker-backend:v2
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 3000
+        env:
+        - name: DB_HOST
+          value: postgres-service
+        - name: DB_USER
+          value: postgres
+        - name: DB_NAME
+          value: clickerdb
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: db-secret
+              key: password
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-service
+spec:
+  type: ClusterIP
+  selector:
+    app: clicker-backend
+  ports:
+  - port: 3000
+    targetPort: 3000
+    protocol: TCP
+    name: http
+---
